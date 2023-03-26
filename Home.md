@@ -1,17 +1,60 @@
-Welcome to the Thinq-MQTT-Proxy wiki!
+# Thinq2Mqtt
 
+## Guide de l'installation pour Jeedom
+
+### Prérequis
+
+* Docker : il s'agit d'un container Docker, il faut donc l'avoir installé. Soit via le plugin officiel Jeedom Docker Management, soit sur un autre appareil.
+* MQTT : le container fait 'proxy' et renvoie les messages vers un broker MQTT, il faut donc également ce broker: soit via l'un des plugins Jeedom disponible - jMQTT, MQTT Manager... en ayant bien activé l'installation de MQTT en local, ou bien alors soit via un autre container Docker mqtt (par exemple [Eclipse-Mosquitto](https://hub.docker.com/_/eclipse-mosquitto))
 my private reminder :) 
 
+## Initialisation
+
+En ligne de commande, créer le fichier state.json par défaut:
+
 ```
-docker build -t thinq2mqtt .
-docker run -ti --rm -e "TZ=Europe/Paris" -v=$PWD/state-example.json:/home/app/state.json thinq2mqtt init
-docker run -e "TZ=Europe/Paris" --name thinq2mqtt -v=$PWD/state-example.json:/home/app/state.json thinq2mqtt
+cd /var/www/html/plugins/docker2/data/config/thinq2mqtt/
+nano state.json
+```
+Coller ce contenu en modifiant les valeurs correspondant au broker mqtt: l'URL `pubMqttServer`, le `pubUserName` et `pubPassword`
+```
+{
+    "region": "fr-FR",
+    "countryCode": "FR",
+    "pubMqttServer": "tcp://mqtt:1883",
+    "langCode": "fr-FR",
+    "certSource": "Use Cloud Service",
+    "pubClientId": "thinq",
+    "pubMqttTopic": "thinq",
+    "pubUserName": "mqtt",
+    "pubPassword": "TopSecretPW",
+    "pubMqttLWTTopic": "thinq/LWT",
+    "pollTime": 30
+}
 ```
 
-### Dockerfile
+Démarrer une 1ère fois le container pour l'initialisation, **dans le même répertoire** : 
 ```
-# the regular command line without argument is the entrypoint
-ENTRYPOINT ["java","-jar","/home/app/thinq-mqtt-proxy.jar"]
-# the default parameter for the programm is the command
-CMD ["run"]
+docker run -ti --rm -e "TZ=Europe/Paris" -v=$PWD/state.json:/home/app/state.json pifou25/thinq2mqtt init
 ```
+
+Le container affiche beaucoup de log, et puis une URL (fr.m.lgaccount.com/spx/login/signIn? ...) et il demande une _autre_ URL:
+```
+Enter the URL you are redirected to after logging in
+```
+_Comme d'habitude_, il faut copier l'URL dans un navigateur, s'identifier sur le compte LGAccount, qui redirige vers une autre URL, et copier / coller cette dernière dans le container Docker qui attend toujours.
+
+Fin de l'initialisation.
+
+## Démarrage normal
+
+Une fois l'initialisation terminée, il faut lancer le container en mode normal, toujours à partir du répertoire contenant le fichier state.json:
+```
+docker run -e "TZ=Europe/Paris" --name thinq2mqtt -v=$PWD/state-example.json:/home/app/state.json pifou25/thinq2mqtt
+``` 
+
+Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages.
+
+## Reste à faire...
+
+Il s'agit ensuite de créer le bon template dans le plugin Jeedom MQTT de votre choix pour piloter les appareils.
