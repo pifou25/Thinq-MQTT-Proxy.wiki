@@ -1,5 +1,7 @@
 # Thinq2Mqtt
 
+Cette image pour Docker n'est pas à proprement parler un plugin Jeedom mais une librairie pour connecter les appareils LG (de l'API v2 de la marque) avec un broker MQTT.
+
 ## Guide de l'installation pour Jeedom
 
 ### Prérequis
