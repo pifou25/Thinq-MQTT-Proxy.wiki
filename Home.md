@@ -52,7 +52,7 @@ Fin de l'initialisation.
 
 Une fois l'initialisation terminée, il faut lancer le container en mode normal, toujours à partir du répertoire contenant le fichier state.json:
 ```
-docker run -e "TZ=Europe/Paris" --name thinq2mqtt -v=$PWD/state.json:/home/app/state.json pifou25/thinq2mqtt
+docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=$PWD/state.json:/home/app/state.json pifou25/thinq2mqtt
 ``` 
 
 Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages.
