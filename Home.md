@@ -6,19 +6,17 @@ Cette image pour Docker n'est pas à proprement parler un plugin Jeedom mais une
 
 ### Prérequis
 
-* Docker : il s'agit d'un container Docker, il faut donc l'avoir installé. Soit via le plugin officiel Jeedom Docker Management, soit sur un autre appareil.
-* MQTT : le container fait 'proxy' et renvoie les messages vers un broker MQTT, il faut donc également ce broker: soit via l'un des plugins Jeedom disponible - jMQTT, MQTT Manager... en ayant bien activé l'installation de MQTT en local, ou bien alors soit via un autre container Docker mqtt (par exemple [Eclipse-Mosquitto](https://hub.docker.com/_/eclipse-mosquitto))
-my private reminder :) 
+* Docker : il s'agit d'un container Docker, il faut donc l'avoir installé. Soit via le **plugin officiel Jeedom Docker Management**, soit sur un autre appareil.
+* MQTT : le container fait 'proxy' et renvoie les messages vers un broker MQTT, il faut donc également ce broker: soit via l'un des plugins Jeedom disponible - **jMQTT**, **MQTT Manager** ... en ayant bien activé l'installation de MQTT en local, ou bien alors soit via un autre container Docker mqtt (par exemple [Eclipse-Mosquitto](https://hub.docker.com/_/eclipse-mosquitto))
 
 ## Initialisation
 
-En ligne de commande, créer le fichier state.json par défaut:
+Via l'éditeur de fichier de Jeedom (Réglages / Système / Editeur de Fichiers), créer le fichier state.json par défaut:
+```
+html/plugins/docker2/data/config/thinq2mqtt/state.json
+```
 
-```
-cd /var/www/html/plugins/docker2/data/config/thinq2mqtt/
-nano state.json
-```
-Coller ce contenu en modifiant les valeurs correspondant au broker mqtt: l'URL `pubMqttServer`, le `pubUserName` et `pubPassword`
+Coller ce contenu en modifiant les valeurs correspondant à votre broker MQTT: l'URL `pubMqttServer`, le `pubUserName` et `pubPassword`
 ```
 {
     "region": "fr-FR",
@@ -35,16 +33,16 @@ Coller ce contenu en modifiant les valeurs correspondant au broker mqtt: l'URL `
 }
 ```
 
-Démarrer une 1ère fois le container pour l'initialisation, **dans le même répertoire** : 
+Démarrer une 1ère fois le container en SSH pour l'initialisation : 
 ```
-docker run -ti --rm -e "TZ=Europe/Paris" -v=$PWD/state.json:/home/app/state.json pifou25/thinq2mqtt init
+docker run -ti --rm -e "TZ=Europe/Paris" -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt init
 ```
 
 Le container affiche beaucoup de log, et puis une URL (fr.m.lgaccount.com/spx/login/signIn? ...) et il demande une _autre_ URL:
 ```
 Enter the URL you are redirected to after logging in
 ```
-_Comme d'habitude_, il faut copier l'URL dans un navigateur, s'identifier sur le compte LGAccount, qui redirige vers une autre URL, et copier / coller cette dernière dans le container Docker qui attend toujours.
+_Comme d'habitude_, il faut copier l'URL dans un navigateur, s'identifier sur le compte LGAccount, qui redirige vers une autre URL, et copier / coller cette dernière directement dans le SSH du container Docker qui attend toujours.
 
 Fin de l'initialisation.
 
@@ -52,7 +50,7 @@ Fin de l'initialisation.
 
 Une fois l'initialisation terminée, il faut lancer le container en mode normal, toujours à partir du répertoire contenant le fichier state.json:
 ```
-docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=$PWD/state.json:/home/app/state.json pifou25/thinq2mqtt
+docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt
 ``` 
 
 Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages.
