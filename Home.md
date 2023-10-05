@@ -33,9 +33,9 @@ Coller ce contenu en modifiant les valeurs correspondant à votre broker MQTT: l
 }
 ```
 
-Démarrer une 1ère fois le container en SSH pour l'initialisation : 
+Démarrer une 1ère fois le container en SSH - en root - pour l'initialisation : 
 ```
-docker run -ti --rm -e "TZ=Europe/Paris" -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt init
+sudo docker run -ti --rm -e "TZ=Europe/Paris" -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt init
 ```
 
 Le container affiche beaucoup de log, et puis une URL (fr.m.lgaccount.com/spx/login/signIn? ...) et il demande une _autre_ URL:
@@ -48,9 +48,9 @@ Fin de l'initialisation.
 
 ## Démarrage normal
 
-Une fois l'initialisation terminée, il faut lancer le container en mode normal, toujours à partir du répertoire contenant le fichier state.json:
+Une fois l'initialisation terminée, il faut lancer le container en mode normal, toujours en étant connecté en root :
 ```
-docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt
+sudo docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt
 ``` 
 
 Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages. Vous pouvez voir ses logs en SSH avec cette commande: `docker logs thinq2mqtt` ou bien dans le plugin `Docker Management` onglet équipement, bouton `Log conteneur`.
