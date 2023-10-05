@@ -58,4 +58,5 @@ Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker M
 ## Reste à faire...
 
 Il s'agit ensuite de créer le bon template dans le plugin Jeedom MQTT de votre choix pour piloter les appareils.
-Pour MQTT je conseille d’installer sur son propre pc Windows [MQTT-explorer](http://mqtt-explorer.com/) et le connecter sur son broker MQTT, il va surveiller en direct tout ce qui passe.
+
+Pour MQTT je conseille d’installer sur votre propre pc Windows [MQTT-explorer](http://mqtt-explorer.com/) et le connecter sur votre broker MQTT, il va surveiller en direct tout ce qui passe.
