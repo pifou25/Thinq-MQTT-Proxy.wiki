@@ -53,8 +53,9 @@ Une fois l'initialisation terminée, il faut lancer le container en mode normal,
 docker run -e "TZ=Europe/Paris" -d --name thinq2mqtt -v=/var/www/html/plugins/docker2/data/config/thinq2mqtt/state.json:/home/app/state.json pifou25/thinq2mqtt
 ``` 
 
-Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages.
+Et voilà ! Le container se connecte à la fois au cloud LG et à votre broker MQTT et publie des messages. Vous pouvez voir ses logs en SSH avec cette commande: `docker logs thinq2mqtt` ou bien dans le plugin `Docker Management` onglet équipement, bouton `Log conteneur`.
 
 ## Reste à faire...
 
 Il s'agit ensuite de créer le bon template dans le plugin Jeedom MQTT de votre choix pour piloter les appareils.
+Pour MQTT je conseille d’installer sur son propre pc Windows [MQTT-explorer](http://mqtt-explorer.com/) et le connecter sur son broker MQTT, il va surveiller en direct tout ce qui passe.
